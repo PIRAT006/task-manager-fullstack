@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See progress across your task projects.">
+  <title>Projects · Taskflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script><script defer src="api.js"></script><script defer src="app.js"></script>
+</head>
+<body data-page="projects">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">t</span><span>taskflow<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link" href="tasks.html"><span class="nav-icon">☷</span> My tasks</a>
+        <a class="nav-link active" href="projects.html"><span class="nav-icon">▦</span> Projects</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span class="note-icon">✦</span><div><strong>Small steps add up.</strong><p>Keep showing up for your goals.</p></div></div><div class="profile"><div class="avatar">A</div><div><strong>Alex Morgan</strong><span>Personal workspace</span></div><span class="profile-more">···</span></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">t</span> taskflow<span class="brand-dot">.</span></div><div class="topbar-spacer"></div><span class="today-label" id="api-status">Your workspace</span><div class="avatar avatar-small">A</div></header>
+      <section class="page-content">
+        <div id="global-error" class="error-banner" role="alert" hidden></div>
+        <div class="page-title-row"><div><p class="eyebrow">ZOOM OUT A LITTLE</p><h1>Your projects<span class="title-period">.</span></h1><p class="page-intro">See how all the little pieces fit together.</p></div><a class="button button-secondary" href="tasks.html">Browse tasks <span>→</span></a></div>
+        <section id="project-grid" class="project-grid" aria-live="polite"><div class="loading-state">Gathering your projects…</div></section>
+        <div class="bottom-callout project-callout"><span class="callout-spark">✦</span><div><strong>A clear goal makes every next step simpler.</strong><p>Head to My tasks to create, edit, or organize your work.</p></div><a href="tasks.html" aria-label="Go to tasks">→</a></div>
+      </section>
+      <footer class="footer">Made for focused days <span>·</span> <span class="current-year"></span></footer>
+    </main>
+  </div>
+</body>
+</html>
