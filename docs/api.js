@@ -9,15 +9,20 @@
 
   async function request(path, options) {
     let response;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
     try {
       response = await fetch(`${baseUrl}${path}`, {
         headers: { "Content-Type": "application/json" },
         ...options,
+        signal: controller.signal,
       });
     } catch (error) {
       throw new Error(
         `Can't reach the task API at ${baseUrl}. Start the Flask server or configure TASK_API_BASE_URL.`,
       );
+    } finally {
+      window.clearTimeout(timeout);
     }
 
     let payload;
