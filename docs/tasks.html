@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage, filter, and organize your tasks.">
+  <title>My tasks · Taskflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script><script defer src="api.js"></script><script defer src="app.js"></script>
+</head>
+<body data-page="tasks">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">t</span><span>taskflow<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link active" href="tasks.html"><span class="nav-icon">☷</span> My tasks</a>
+        <a class="nav-link" href="projects.html"><span class="nav-icon">▦</span> Projects</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span class="note-icon">✦</span><div><strong>Small steps add up.</strong><p>Keep showing up for your goals.</p></div></div><div class="profile"><div class="avatar">A</div><div><strong>Alex Morgan</strong><span>Personal workspace</span></div><span class="profile-more">···</span></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">t</span> taskflow<span class="brand-dot">.</span></div><div class="topbar-spacer"></div><span class="today-label" id="api-status">Your workspace</span><div class="avatar avatar-small">A</div></header>
+      <section class="page-content">
+        <div id="global-error" class="error-banner" role="alert" hidden></div>
+        <div class="page-title-row"><div><p class="eyebrow">YOUR PERSONAL SPACE</p><h1>My tasks<span class="title-period">.</span></h1><p class="page-intro">One thing at a time. You've got this.</p></div><button class="button button-primary" id="add-task"><span>＋</span> New task</button></div>
+        <div class="task-toolbar">
+          <label class="search-box"><span>⌕</span><input id="search-tasks" type="search" placeholder="Search your tasks..." aria-label="Search tasks"></label>
+          <label class="sr-only" for="filter-status">Filter by status</label><select id="filter-status" class="filter-select"><option value="">Any status</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select>
+          <label class="sr-only" for="filter-category">Filter by project</label><select id="filter-category" class="filter-select"><option value="">All projects</option></select>
+        </div>
+        <div class="list-heading"><h2>Everything on your plate</h2><span id="task-count" class="task-count">Loading…</span></div>
+        <section class="task-list-card" id="task-list" aria-live="polite"><div class="loading-state">Loading your tasks…</div></section>
+      </section>
+      <footer class="footer">Made for focused days <span>·</span> <span class="current-year"></span></footer>
+    </main>
+  </div>
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" novalidate>
+      <input type="hidden" name="id">
+      <div class="dialog-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2 id="dialog-title">Create a task</h2></div><button type="button" class="icon-button dialog-close" id="close-dialog" aria-label="Close dialog">×</button></div>
+      <label class="form-field">Task name <span class="required-mark">*</span><input name="title" type="text" maxlength="120" placeholder="What needs to get done?" required></label>
+      <label class="form-field">Description <textarea name="description" maxlength="2000" rows="3" placeholder="Add a little more detail (optional)"></textarea></label>
+      <div class="form-grid">
+        <label class="form-field">Project <select name="category_id" id="task-category" required></select></label>
+        <label class="form-field">Due date <input name="due_date" type="date"></label>
+        <label class="form-field">Status <select name="status"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select></label>
+        <label class="form-field">Priority <select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-dialog">Cancel</button><button type="submit" class="button button-primary">Save task</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
